@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@theme inline {
+  --color-pine: #1f3a33;
+  --color-forest: #2f4d40;
+  --color-sage: #6b8f5e;
+  --color-mint: #c9ddb4;
+  --color-mustard: #e5b85c;
+  --color-cream: #e8f0e0;
+  --color-ink: #16251f;
+  --font-sans: var(--font-manrope), sans-serif;
+  --font-display: var(--font-bricolage), sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+}
+@layer base { h1, h2, h3 { font-family: var(--font-display); } }
+html { scroll-behavior: smooth; }
+body { background: var(--color-pine); color: #fff; font-family: var(--font-sans); }
+.glow {
+  background:
+    radial-gradient(55% 60% at 92% 45%, rgba(107, 143, 94, 0.55), transparent 70%),
+    linear-gradient(120deg, #1b342d 0%, #2f4d40 55%, #4a6b4c 100%);
+}
+.ink { clip-path: inset(0 100% 0 0); }
+:focus-visible { outline: 2px solid var(--color-mustard); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* hero items start hidden (only when animations are on) so they never flash before the entrance animation */
+@media (prefers-reduced-motion: no-preference) {
+  .h-arch, .h-photo, .h-name, .h-txt, .h-btn, .h-strip { opacity: 0; }
+}
+
+/* skills orbit: rings turn slowly; --play is paused while a skill is hovered */
+@keyframes orbit-cw { to { transform: rotate(360deg); } }
+@keyframes orbit-ccw { to { transform: rotate(-360deg); } }
+.orbit-cw { animation: orbit-cw var(--dur, 60s) linear infinite; animation-play-state: var(--play, running); }
+.orbit-ccw { animation: orbit-ccw var(--dur, 60s) linear infinite; animation-play-state: var(--play, running); }
+@media (prefers-reduced-motion: reduce) { .orbit-cw, .orbit-ccw { animation: none; } }
